@@ -1,10 +1,10 @@
-# Liang (TOI-876)
+# Optimismus
 
 Every 2.143 Earth days, the light measured by NASA’s TESS satellite around **TIC 32497972** appears to dip by about **0.040%** for roughly **98 minutes**. We’re asking whether that pattern survives independent analysis and which star is dimming.
 
-**The signal is unconfirmed.** A planet crossing the primary star could explain it. Nearby stars, unresolved companions, stellar variability, instrument effects and the way the search selected this target still need scrutiny. “Liang” is an informal name in memory of Jie Cai “Jacky” Liang. TOI-876.01 is a previously reported candidate with a different, 29.48-day period. No official designation or discovery priority is claimed for the shorter signal.
+**The signal is unconfirmed.** A planet crossing the primary star could explain it. Nearby stars, unresolved companions, stellar variability, instrument effects and the way the search selected this target still need scrutiny. “Optimismus” is our informal name for the possible planet in the TOI-876 system. TOI-876.01 is a previously reported candidate with a different, 29.48-day period. No official designation or discovery priority is claimed for the shorter signal.
 
-![TESS brightness measurements folded at the proposed period](Liang-TESS.png)
+![TESS brightness measurements folded at the proposed period](Optimismus-TESS.png)
 
 [One-page observing note](review/TOI-876-observation-note.pdf) · [Methods and limitations](METHODS.md) · [Reproduction guide](REPRODUCE.md) · [Data sources](sources/README.md)
 
@@ -28,8 +28,8 @@ If a planet crosses the primary star, the fitted radius would be about 1.22 Eart
 With Python 3.10 or newer, run the following in a terminal.
 
 ```sh
-git clone https://github.com/samuyoon/liang-toi-876.git
-cd liang-toi-876
+git clone https://github.com/samuyoon/optimismus-toi-876.git
+cd optimismus-toi-876
 python3 verify.py
 ```
 
@@ -41,7 +41,7 @@ This offline check verifies file hashes and recomputes the depth from 22,754 sel
 2. **Source location.** Can TIC 32497970, just 13.7 arcseconds away, explain the dip? The [finder chart and observing plan](followup/observing-note.md) describe a resolved test.
 3. **New evidence or an earlier identification.** Check later observations against the timing prediction or link an earlier record of the same sky position and period.
 
-[Submit a review on GitHub](https://github.com/samuyoon/liang-toi-876/issues/new?template=replication.md). Include the commit, data products, method, uncertainties and null results. Repeating the arithmetic alone cannot confirm a planet.
+[Submit a review on GitHub](https://github.com/samuyoon/optimismus-toi-876/issues/new?template=replication.md). Include the commit, data products, method, uncertainties and null results. Repeating the arithmetic alone cannot confirm a planet.
 
 ## Contributions and reuse
 
