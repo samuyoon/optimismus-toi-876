@@ -1,0 +1,4 @@
+dataset,url,utc,http,result,sha256
+SPOC,https://stpubdata.s3.amazonaws.com/?list-type=2&prefix=tess/public/tid/s0110/0000/0000/3249/7972/,2026-12-17T20:21:44+00:00,200,no keys at prefix,07763033f08c89f6c393292b8e52b62fd2917919e17e24a3f3cdff02d4326a99
+QLP,https://archive.stsci.edu/hlsps/qlp/s0110/0000/0000/3249/7972/hlsp_qlp_tess_ffi_s0110-0000000032497972_tess_v01_llc.fits,2026-12-17T20:21:44+00:00,404,file not found at this URL,80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880
+TESS-SPOC,https://archive.stsci.edu/hlsps/tess-spoc/s0110/target/0000/0000/3249/7972/hlsp_tess-spoc_tess_phot_0000000032497972-s0110_tess_v1_lc.fits,2026-12-17T20:21:44+00:00,404,file not found at this URL,80c3fe2ae1062abf56456f52518bd670f9ec3917b7f85e152b347ac6b6faf880

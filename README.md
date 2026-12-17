@@ -6,7 +6,17 @@ Every 2.143 Earth days, the light measured by NASA’s TESS satellite around **T
 
 ![TESS brightness measurements folded at the proposed period](Optimismus-TESS.png)
 
-[Statistical checks](checks/threshold/README.md) · [Cameras and other telescopes](checks/archives/README.md) · [One-page observing note](review/TOI-876-observation-note.pdf) · [Methods and limitations](METHODS.md) · [Reproduction guide](REPRODUCE.md) · [Data sources](sources/README.md)
+[Research release v1.0.0](https://github.com/samuyoon/optimismus-toi-876/releases/tag/v1.0.0) · [Follow-up results](checks/followup/README.md) · [Observing brief](followup/TOI-876-observing-brief.pdf) · [Methods](METHODS.md) · [Reproduce the analysis](REPRODUCE.md) · [Sources](sources/README.md)
+
+## What held up in the follow-up?
+
+A [separate extraction from the original TESS pixels](checks/followup/pixel_peaks.csv) searched 1,035,161 periods from 0.42 to 30 days. After masking the known 29.48-day signal, the strongest remaining dip repeated every **2.14277642 days**. Using the same timing as the nine-sector fit, this extraction measured **393 ± 56 parts per million** across 76 windows. Both analyses use many of the same exposures.
+
+* **Removing data.** The peak survived [each single-sector omission](checks/followup/pixel_predictions.csv). The first four sectors on their own favored a different period, 0.4696 days, that failed to predict a dip in the later data.
+* **Checking the detector.** We compared the same exposures on 130 other stars. Subtracting the median signal of the [61 nearby stars](checks/followup/local_summary.csv) left a dip of 379 ± 51 parts per million. A separate [69-star comparison](checks/followup/detector_summary.csv) left 361 ± 60. A problem confined to the target or its immediate surroundings remains possible.
+* **Repeating the search.** We [replayed the original search](checks/followup/survey_summary.json) for all 779 stars in both directions. After applying cuts based on the selected target, 36 dips and four brightenings passed. The stars include real variables, so these counts cannot tell us the false-alarm rate.
+
+[Download the interactive sensitivity and sector tests](https://github.com/samuyoon/optimismus-toi-876/releases/download/v1.0.0/TOI-876-sensitivity.html) and open the file locally in a browser. The [complete tables and figures](checks/followup/README.md) include the tests that weakened the case.
 
 ## What the data show
 
@@ -38,7 +48,7 @@ The average depth is positive in all three TESS cameras that observed this star.
 
 ## Did another telescope see it?
 
-**We found observations at the predicted times, but no independent detection of the 0.04% dip.** In three additional archives, 31 exposures passed our timing and quality checks across 19 predicted events.
+**We found observations at the predicted times, but no independent detection of the 0.04% dip.** In the first three archives below, 31 exposures passed our timing and quality checks across 19 predicted events.
 
 | Archive | Exposures | Predicted events | What limits the test |
 |---|---:|---:|---|
@@ -46,9 +56,24 @@ The average depth is positive in all three TESS cameras that observed this star.
 | NEOWISE | 5 | 4 | Typical reported errors per measurement were 1.4–1.6%. |
 | ASAS-3 | 12 | 11 | Nearby measurements in the same field showed about 9% scatter. |
 
-These data are too noisy to confirm or rule out the proposed signal. The cameras and other archives do not add to the TESS detection score.
+The [additional archive checks](checks/followup/README.md#what-did-other-telescopes-see) cover ZTF, Gaia, Pan-STARRS and SkyMapper. In one 2014 Pan-STARRS image the faint neighbor looked 62% dimmer, but 82 comparison stars showed a median loss of 64%. Correcting for that shared change removed the apparent eclipse. The data are too noisy or too sparse to settle which star dimmed. None of these observations adds to the TESS detection score.
 
 [Archive analysis and limitations](checks/archives/README.md) · [Observation times and selection](checks/archives/observations.csv) · [19 predicted events](checks/archives/event_times.csv) · [Other catalog searches](checks/archives/catalog_searches.csv)
+
+## How sensitive is the statistical result?
+
+The result depends on how we model noise that persists over time. We divided each sector into blocks at gaps longer than a chosen cutoff. We then checked how often flipping the signs of whole blocks would produce an equally strong peak **anywhere on the search grid**. Each value below includes a factor of 779 for the number of stars searched.
+
+| Gap cutoff | Blocks | Adjusted p, original grid | Adjusted p, finer grid |
+|---|---:|---:|---:|
+| 0.4 days | 36 | 0.00285 | 0.01471 |
+| 1 day | 20 | 0.00149 | 0.02229 |
+| 2 days | 16 | 0.01189 | 0.10698 |
+| Whole sectors | 8 | 1.00000 | 1.00000 |
+
+**Some assumptions put the result below 0.05 and others put it above.** These tests assume the noise would behave the same if we reversed any combination of blocks. With just eight sectors, even one qualifying pattern out of 256 saturates the adjustment at 1. The search was exploratory. No single p-value here captures all the choices made during the search or gives the probability that a planet exists.
+
+[All 36 results](checks/followup/gap_sensitivity.csv) · [Assumptions and counting method](checks/followup/README.md#how-the-sign-test-works) · [Initial plan](checks/followup/protocol.md) · [Later tests](checks/followup/extensions.md)
 
 ## Does Optimismus clear the 7.1σ threshold?
 
@@ -75,17 +100,19 @@ In a separate check of Sector 110, [54 of 512 sign combinations](checks/sector11
 With Python 3.10 or newer, run the following in a terminal.
 
 ```sh
-git clone https://github.com/samuyoon/optimismus-toi-876.git
+git clone --branch v1.0.0 --depth 1 https://github.com/samuyoon/optimismus-toi-876.git
 cd optimismus-toi-876
 python3 verify.py
 ```
 
-This offline check verifies file hashes, recomputes the depth from 22,754 selected measurements and checks the event scores, timing trials and Sector 110 sign flips. It also recomputes the camera averages, archive coverage, brightness comparisons and SPHEREx noise estimates from the published tables. For a hands-on comparison, open [the worksheet](worksheet/TOI-876-worksheet.html) locally after cloning. It contains eight original TESS light curves and runs in your browser. The [full calculation](REPRODUCE.md) also replays the period search, checks an inverted light curve and reconstructs the windows.
+This offline check verifies file hashes, recomputes the depth from 22,754 selected measurements and checks the event scores, timing trials and Sector 110 sign flips. It also recomputes the camera averages, archive coverage, brightness comparisons and SPHEREx noise estimates from the published tables. It compares the replay with all 779 original peaks and 346 earlier inversions, recomputes the 36 sign counts from the published coefficients and verifies the interactive page against its source tables.
+
+[Download the light-curve worksheet](https://github.com/samuyoon/optimismus-toi-876/releases/download/v1.0.0/TOI-876-worksheet.html) to explore the eight original TESS light curves in your browser. The [reproduction guide](REPRODUCE.md) covers the original search and the [follow-up commands](analysis/followup/README.md) rebuild the pixel, detector, archive and statistical tests.
 
 ## What would change the interpretation?
 
 1. **Independent recovery.** Start with the [original NASA products](review/tess_sources.csv). Try another reduction and a broad period search. Report competing peaks, non-detections and sensitivity to masking the known transit.
-2. **Source location.** Can TIC 32497970, just 13.7 arcseconds away, explain the dip? The [finder chart and observing plan](followup/observing-note.md) describe a resolved test.
+2. **Source location.** Can TIC 32497970, just 13.7 arcseconds away, explain the dip? The [finder chart and observing plan](followup/observing-note.md) describe how to measure the stars separately. The [schedule](checks/followup/observing_times.csv) includes five predicted windows in Chile and Australia.
 3. **New evidence or an earlier identification.** Check later observations against the timing prediction or link an earlier record of the same sky position and period.
 
 [Submit a review on GitHub](https://github.com/samuyoon/optimismus-toi-876/issues/new?template=replication.md). Include the commit, data products, method, uncertainties and null results. Repeating the arithmetic alone cannot confirm a planet.
@@ -94,4 +121,4 @@ This offline check verifies file hashes, recomputes the depth from 22,754 select
 
 Samuel Yoon initiated the search. OpenAI Codex selected this signal, wrote and ran the analysis, produced the plots and drafted the materials. Independent human scientific review is pending.
 
-The [MIT license](LICENSE) covers original software. Observational data and third-party materials retain their providers’ terms. See [credits and exclusions](sources/README.md). Cite the commit you used and credit NASA TESS, MAST and the relevant original teams.
+The [MIT license](LICENSE) covers original software. Observational data and third-party materials retain their providers’ terms. See [credits and exclusions](sources/README.md). Use [CITATION.cff](CITATION.cff) or cite the snapshot as Samuel Yoon (2026), *Optimismus: A 2.143-day dimming signal at TOI-876*, [v1.0.0](https://github.com/samuyoon/optimismus-toi-876/releases/tag/v1.0.0). Credit NASA TESS, MAST and the relevant original teams. Include the exact commit if you used a different revision.

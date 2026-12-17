@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TOI-876 · Review of the 2.143-day signal</title>
+<style>
+:root{color-scheme:light dark;--ink:CanvasText;--paper:Canvas;--line:color-mix(in srgb,var(--ink) 18%,var(--paper));--muted:color-mix(in srgb,var(--ink) 70%,var(--paper));--first:light-dark(#236292,#89ccff);--second:light-dark(#884528,#ffb876)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.51 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(100% - 36px,800px);margin:44px auto 70px}
+h1,h2,h3,p{margin:0}h1{font:500 clamp(27px,4.4vw,38px)/1.14 Georgia,serif;max-width:760px;letter-spacing:-.6px}h2{font-size:20px;font-weight:600;line-height:1.3;margin-bottom:8px}h3{font-size:16px}p{margin:7px 0 14px}small,.note,footer{font-size:13px;line-height:1.47;color:var(--muted)}header small{display:block;letter-spacing:.015em;margin-bottom:12px}
+section,footer{margin-top:26px;padding-top:24px;border-top:1px solid var(--line)}
+label{font-weight:550}input,select{font:inherit;accent-color:var(--first)}input{width:100%;margin:0;height:32px}select{min-width:196px;max-width:100%;padding:5px 7px;color:var(--ink);border:1px solid var(--line);background-color:var(--paper);border-radius:5px}.control{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;column-gap:10px;row-gap:6px;margin-top:17px}
+svg{display:block;width:100%;overflow:visible;font:12px system-ui,sans-serif}svg text{fill:var(--muted)}.legend{display:flex;gap:9px 20px;flex-wrap:wrap;align-items:center;font-size:13px;margin:18px 0 8px}
+.legend span{display:inline-flex;align-items:center;gap:7px}.legend span:before{content:"";height:0;width:23px;display:inline-block;border-top:2px solid var(--first)}.legend .fine:before{border-color:var(--second);border-top-width:3px}.legend .level:before{border-color:var(--muted);border-top:1.5px dashed}
+output,.num,td,th,svg text{font-variant-numeric:tabular-nums}output{font-weight:540}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line)}th{font-weight:560}th:first-child,td:first-child{text-align:left;padding-left:0}td:last-child,th:last-child{padding-right:0}td:first-child{white-space:nowrap}
+#interpretation,#omitcount{font-size:15px;margin-top:12px}
+details{margin:16px 0 8px}summary{font-size:14px;color:var(--first);font-weight:520}
+#omitText{font-size:14px;margin-top:6px;color:var(--muted)}
+a{color:var(--first)}
+@media(max-width:540px){main{width:calc(100% - 30px);margin-top:24px}body{font-size:15px}.control{gap:6px;align-items:center}th,td{font-size:12px;padding:6px 3px}.secondary{display:none}.legend{gap:6px 14px;font-size:12px}input,select{min-height:44px;font-size:16px}select{width:100%}h2{font-size:18px}}
+@media print{main{margin:0 auto}section{break-inside:avoid}input{display:none}footer{margin-top:8px;padding-top:6px}body{font-size:13px}}
+</style>
+</head>
+<body>
+<main id="toi876-review">
+<header>
+<small>TIC 32497972 &nbsp; / &nbsp; TESS photometry &nbsp; / &nbsp; 17 December 2026</small>
+<h1>How sensitive is the 2.143-day signal?</h1>
+<p>The repeating dip survives removing any one of eight TESS sectors. Its statistical significance depends on how long disturbances in the measurements can persist.</p>
+</header>
+<section aria-labelledby="n-title">
+<h2 id="n-title">What changes with the noise assumption?</h2>
+<p>Divide the observations into segments at gaps longer than the selected cutoff. Each new TESS sector always starts a segment. Reverse or keep the brightness changes in each segment, then count how often any trial period produces a score at least as large as the original maximum.</p>
+<div class="control"><label for="gap">Gap cutoff</label><output for="gap" id="setting"></output></div>
+<input type="range" min="40" max="600" value="100" step="1" id="gap" aria-describedby="interpretation">
+<div class="legend">
+<span>Original grid</span><span class="fine">Finer grid</span><span class="level">p = 0.05</span>
+</div>
+<svg id="curve" role="img" aria-label="The adjusted p-values rise above 0.05 on the finer grid at a gap cutoff of 1.91 days and on the original grid at 3.67 days."></svg>
+<div aria-live="polite" aria-atomic="true">
+<p id="interpretation"></p>
+<table aria-label="Number of qualifying sign patterns and probabilities">
+<thead><tr><th>Grid</th><th>Passing</th><th>Possible</th><th class="secondary">One star p</th><th>Adjusted p</th></tr></thead>
+<tbody id="counts"></tbody>
+</table>
+</div>
+<p class="note">The correction multiplies each probability by 779, the number of stars searched, and caps it at one. The grids test 469,255 and 4,692,541 periods on the same observations. The vertical scale is logarithmic.</p>
+<details><summary>What counts as evidence here?</summary>
+<p>The calculation assumes that the residuals in each segment could have had the opposite sign without changing their joint distribution. A shorter cutoff gives more segments and finer probability resolution. Correlated noise spanning those boundaries can invalidate that assumption.</p>
+<p>At a one-day cutoff the finer grid yields 30 passing arrangements out of 1,048,576. At two days it yields nine out of 65,536. The sample size in the denominator changes as well as the numerator. With eight whole sectors even one passing arrangement is too many to clear the adjusted 0.05 threshold.</p>
+<p>The 0.4-day, one-day and whole-sector groupings were chosen for the initial tests. The remaining cutoffs explore sensitivity after those results were known. Selecting the smallest p after looking would overstate the evidence. These probabilities cannot tell us whether the dip is caused by a planet.</p>
+</details>
+</section>
+<section aria-labelledby="t-title">
+<h2 id="t-title">Can the rest of TESS predict the omitted data?</h2>
+<p>Each row removes the named sectors, runs a broad search on the rest and measures the dip at the times the winning period predicts. Positive depth means the star field got fainter. The bars show scatter-scaled errors on the depth.</p>
+<div class="control"><label for="omit">Omitted sectors</label><select id="omit"></select></div>
+<svg id="events" role="img" aria-label="Predicted event depths and their estimated uncertainties for eleven overlapping tests."></svg>
+<div aria-live="polite" aria-atomic="true"><p id="omitcount"></p><p id="omitText"></p></div>
+<details><summary>How is timing agreement defined?</summary>
+<p>The best period must drift less than 49 minutes across the full observing span relative to the adopted fit. Predicted centers must also agree to within 49 minutes throughout the omitted interval. A missed match means the best period or timing differed. The depth in that row tests the alternative prediction.</p>
+<p>These tests overlap. The target had already been selected using all eight sectors, so this checks stability within TESS. Resolving the two nearby stars with independent measurements remains important.</p>
+</details>
+</section>
+<footer>Samuel Yoon initiated the search. OpenAI Codex selected the signal and wrote the analysis and plots. Independent review is pending. This page reads only the numbers embedded in it. For the numerical record, see <a href="results/gap_sensitivity.csv">sign counts</a> and <a href="results/pixel_predictions.csv">omitted-sector results</a>.</footer>
+</main>
+<script>
+'use strict';
+(() => {
+const dataset=__RECORD__;
+const ui=id=>document.getElementById(id);
+const number=x=>x.toLocaleString('en-US');
+const gap=ui('gap'),omit=ui('omit'),chart=ui('curve'),event=ui('events');
+const cap=x=>Math.min(1,x);
+const first='var(--first)',second='var(--second)',faint='var(--line)',ink='var(--ink)',muted='var(--muted)';
+const element=(svg,tag,props,text)=>{
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(props))el.setAttribute(k,String(v));
+ if(text!==undefined)el.textContent=String(text);
+ svg.append(el);return el;
+};
+const line=(q,x,y,X,Y,c=faint,w=1,d='')=>element(q,'line',{x1:x,y1:y,x2:X,y2:Y,stroke:c,'stroke-width':w,'stroke-dasharray':d||'none'});
+const label=(q,x,y,str,anchor='middle',color=muted,size=12)=>element(q,'text',{x,y,'text-anchor':anchor,style:'fill:'+color+';font-size:'+size+'px'},str);
+const circ=(q,x,y,r,c)=>element(q,'circle',{cx:x,cy:y,r,fill:c});
+function start(svg,h){
+ const width=Math.max(260,Math.round(svg.getBoundingClientRect().width));
+ svg.setAttribute('height',h); svg.setAttribute('viewBox','0 0 '+width+' '+h);
+ svg.replaceChildren();return width;
+}
+const get=(key,n)=>dataset[key].find(a=>a[0]<=n && n<=a[1]);
+const adj=r=>cap(779*r[3]/2**r[2]);
+const pv=x=>x===1?'1.00000':x.toFixed(5);
+function draw(){
+ const t=+gap.value,raw=get('original',t),fine=get('refined',t);
+ const n=raw[2],p=adj(fine),a=adj(raw),total=2**n;
+ ui('setting').textContent=(t/100).toFixed(2)+' days · '+n+' segments';
+ gap.setAttribute('aria-valuetext',ui('setting').textContent);
+ const what=779/total>=.05?'Too few segments to resolve an adjusted p below 0.05.':p<.05&&a<.05?'Both grids fall below 0.05.':p>=.05&&a<.05?'Only the original grid falls below 0.05.':'Neither grid falls below 0.05.';
+ ui('interpretation').textContent=what+' The finer grid gives an adjusted p of '+pv(p)+'.';
+ const table=ui('counts');table.replaceChildren();
+ for(const [i,r] of [raw,fine].entries()){
+  const tr=document.createElement('tr');table.append(tr);
+  const fields=[i?'Finer':'Original',number(r[3]),number(total),(r[3]/total).toPrecision(3),pv(adj(r))];
+  for(const [j,v] of fields.entries()){
+   const td=document.createElement('td');if(j===3)td.className='secondary';td.textContent=v;tr.append(td);
+  }
+ }
+ const H=242,W=start(chart,H),L=47,X=W-15,Y=H-49,U=18;
+ const x=v=>L+(X-L)*(v-40)/560;
+ const y=v=>Y-(Y-U)*(Math.log10(v)+3)/3;
+ for(const v of [.001,.01,.05,.1,1]){
+  line(chart,L,y(v),X,y(v),v===.05?muted:faint,1,v===.05?'5 4':'');
+  label(chart,L-7,y(v)+4,v,'end',v===.05?ink:muted);
+ }
+ for(const k of (W<450?[40,100,200,300,400,500,600]:[40,100,150,200,250,300,350,400,450,500,550,600])){
+  label(chart,x(k),Y+19,k/100);
+ }
+ label(chart,(L+X)/2,H-5,'Gap cutoff (days)');
+ label(chart,L,11,'Adjusted p','start',muted,11);
+ for(const [key,c] of [['refined',second],['original',first]]){
+  const values=dataset[key],pts=[];
+  for(const r of values){
+   pts.push([x(r[0]),y(adj(r))],[x(Math.min(r[1]+1,600)),y(adj(r))]);
+  }
+  element(chart,'polyline',{points:pts.map(row=>row.join(',')).join(' '),fill:'none',stroke:c,'stroke-width':key==='refined'?2.7:1.9,'stroke-linejoin':'round'});
+ }
+ line(chart,x(t),U,x(t),Y,muted,1.1);
+ circ(chart,x(t),y(p),5.4,second);circ(chart,x(t),y(a),3.6,first);
+}
+function drawTests(){
+ const z=dataset.tests,amount=z.length,i=+omit.value;
+ const H=amount*27+68,W=start(event,H),short=W<490,L=short?92:128,X=W-16;
+ const min=Math.min(-250,...z.filter(r=>r[3]!==null).map(r=>r[3]-r[4])),max=Math.max(1000,...z.filter(r=>r[3]!==null).map(r=>r[3]+r[4]));
+ const lo=Math.floor(min/250)*250,hi=Math.ceil(max/250)*250;
+ const x=v=>L+(X-L)*(v-lo)/(hi-lo),y=k=>16+k*27;
+ const ticks=short?500:250;
+ for(let v=Math.ceil(lo/ticks)*ticks;v<=hi;v+=ticks){
+  line(event,x(v),3,x(v),H-58,v===0?muted:faint,1,v===0?'4 4':'');
+  label(event,x(v),H-37,v,'middle',muted,short?11:12);
+ }
+ label(event,(L+X)/2,H-12,'Depth (ppm)');
+ for(const [k,r] of z.entries()){
+  const color=i===k?first:muted;
+  const name=r[0].replace('98 107 108 109','98 107–109').split(' ').join(', ');
+  label(event,L-10,y(k)+4,(i===k?'›  ':'')+name,'end',i===k?first:ink,short?11:13);
+  if(r[3]===null){label(event,L+7,y(k)+4,'Insufficient events','start');continue}
+  line(event,x(r[3]-r[4]),y(k),x(r[3]+r[4]),y(k),color,i===k?2.2:1.2);
+  circ(event,x(r[3]),y(k),i===k?5:3.1,color);
+ }
+ const selected=z[i];
+ ui('omitcount').textContent=(selected[2]?'Timing matched. ':'Timing differed. ')+'The strongest period was '+selected[1].toFixed(7)+' days.';
+ ui('omitText').textContent=selected[3]===null?'Too few well-covered events for a mean.':Math.round(selected[3])+' ± '+Math.round(selected[4])+' ppm across '+selected[5]+' windows. '+(selected[2]?'The largest midpoint difference was '+selected[6].toFixed(1)+' minutes.':'This depth uses the winning prediction for that subset.');
+}
+for(const [i,r] of dataset.tests.entries())omit.add(new Option(r[0].split(' ').join(', '),i));
+omit.value='0';
+gap.addEventListener('input',draw);omit.addEventListener('change',drawTests);
+window.addEventListener('resize',()=>{draw();drawTests()});
+draw();drawTests();
+})();
+</script>
+</body>
+</html>

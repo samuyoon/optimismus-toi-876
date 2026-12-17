@@ -1,5 +1,8 @@
 cff-version: 1.2.0
-message: "Cite the exact commit used and acknowledge the original data providers."
+message: "Cite the version used, credit the original data providers, and identify any changes to the analysis."
+version: "1.0.0"
+date-released: 2026-12-17
+url: "https://github.com/samuyoon/optimismus-toi-876/releases/tag/v1.0.0"
 title: "Optimismus: A 2.143-day dimming signal at TOI-876"
 authors:
   - family-names: Yoon

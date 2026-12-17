@@ -2,9 +2,11 @@
 
 Use a fresh clone for each experiment. Run commands from its root. Some analysis scripts overwrite output files. Preserve your starting commit and record changes.
 
+The [v1.0.0 research release](https://github.com/samuyoon/optimismus-toi-876/releases/tag/v1.0.0) includes both the original work and the [follow-up analysis](analysis/followup/README.md). That guide gives the commands for the separate pixel extraction method, the two search grids, the full 779-star replay, 130 comparison stars, new archive checks, timing predictions, figures and sensitivity worksheet.
+
 ## 1. Verify the snapshot
 
-Run `python3 verify.py` with Python 3.10 or newer. No downloads or extra packages are needed. It checks the snapshot, compares the original eight light curves embedded in the worksheet and the Sector 110 cutout with the recorded hashes, then runs `python3 review/verify_tess.py`. The latter checks the selected windows and bins using the supplied uncertainties. The offline verifier also checks the 512 sign flips, 82 usable transit centers, all 33,600 local timing trials and the comparison summaries. See [review notes](review/README.md).
+Run `python3 verify.py` with Python 3.10 or newer. No downloads or extra packages are needed. It checks the snapshot, compares the original eight light curves embedded in the worksheet and the Sector 110 cutout with the recorded hashes, then runs `python3 review/verify_tess.py`. The latter checks the selected windows and bins using the supplied uncertainties. The offline verifier also checks the 512 sign flips, 82 usable transit centers, all 33,600 local timing trials and the comparison summaries. It then verifies [the follow-up tables](checks/followup/README.md), counts the sign patterns using saved coefficients and checks the embedded worksheet data. These offline checks use stored results for the expensive searches. See [review notes](review/README.md).
 
 For an independent search, use the [original product URLs](review/tess_sources.csv) and your own photometry pipeline. For the original approach, continue below. The NPZ extracts contain selected columns from the downloaded FITS files. In a disposable clone with the environment below, moving the data directory aside and running `python analysis/survey_replay.py --tic 32497972 --inputs-only --fetch` regenerates those extracts and checks the download hashes.
 

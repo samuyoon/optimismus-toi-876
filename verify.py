@@ -19,6 +19,8 @@ def require(condition, message):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Run without optimization to keep scientific checks enabled.")
     entries = (root / "SHA256SUMS").read_text().splitlines()
     for line in entries:
         expected, name = line.split("  ", 1)
@@ -27,6 +29,8 @@ def main():
     verify_archives()
     subprocess.run([sys.executable, str(root / "review/verify_tess.py")], check=True)
     subprocess.run([sys.executable, str(root / "analysis/threshold/verify.py")], check=True)
+    for script, *args in (("verify.py",), ("recount.py",), ("build_review.py", "--check")):
+        subprocess.run([sys.executable, str(root / "analysis/followup" / script), *args], check=True)
 
 
 if __name__ == "__main__":

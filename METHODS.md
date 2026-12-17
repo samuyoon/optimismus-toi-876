@@ -2,6 +2,8 @@
 
 Prepared for independent review on 17 December 2026 UTC. The candidate is the **2.142776-day signal in TIC 32497972**. The 29.48-day transit candidate and the 717-day astrometric candidate both predate this analysis. All times labeled BTJD are BJD_TDB minus 2,457,000. Positive depths denote dimming. One part per million (ppm) is 10⁻⁶ of the reference flux.
 
+The [follow-up record](checks/followup/README.md) extends these methods with a separate pixel reduction, tests against 130 comparison stars, additional archive checks and a replay of both signs across all 779 targets. The [protocol](checks/followup/protocol.md) and [extensions](checks/followup/extensions.md) document which choices came after seeing the signal.
+
 ## 1. What the search tested
 
 The initial screen covered 4,314 star-sector products from 779 distinct stars. It combined 346 known TOI hosts, 380 small stars and 59 targets selected for previously detected threshold-crossing events (TCEs), with overlap between samples. The selection favored systems in which more TESS observations might reveal missed transits. This was an exploratory search. It has no completeness calibration and cannot support population or occurrence-rate claims. [Target list and highest peaks](survey/top_peaks.csv) · [Products](sources/survey_products.csv)
@@ -116,6 +118,10 @@ ASAS-SN Sky Patrol V3 returned 9,184 aperture measurements. After quality, preci
 ### How does the signal compare with the TESS threshold?
 
 The [threshold study](checks/threshold/README.md) combines four sectors of TESS residual statistics with four sectors of independently reconstructed wavelet statistics. At the fitted timing the median score was 6.97 over 64 gap fills. Selecting the largest value from 525 timing choices per fill raised that median to 7.17. The gap fills assess sensitivity to missing samples. They retain the measured dips, so they cannot estimate a false alarm rate. There is no measured survey-wide p-value or official 7.1 crossing for this signal in these results.
+
+### How sign changes affect the full search
+
+The [block-sign test](checks/followup/README.md#how-the-sign-test-works) searches every period, phase and width on each of two grids, conditional on the adopted residuals and weights. The [36 results](checks/followup/gap_sensitivity.csv) include cases above and below the 0.05 threshold after adjusting for 779 targets. The block structure is an assumption. These conditional results cannot calibrate all the decisions in the exploratory search. The [full comparison across 779 stars](checks/followup/survey_summary.json) extends the earlier 346-host analysis below.
 
 ### Search noise and astrophysical alternatives
 

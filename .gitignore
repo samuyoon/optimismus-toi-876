@@ -11,3 +11,11 @@ spec/
 
 /.threshold-inputs/
 /.archive-inputs/
+
+# Local survey downloads and resumable calculations
+/data/*
+!/data/32497972/
+/paired_work/
+/local_lists/
+/checks/followup/**/sign_grid.npz
+/checks/followup/**/sign_ids_run.txt

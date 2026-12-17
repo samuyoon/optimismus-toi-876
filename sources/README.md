@@ -10,6 +10,15 @@ The [threshold input manifest](threshold_inputs.csv) gives public URLs, local ca
 
 The [archive input manifest](archive_inputs.csv) covers the additional 17 December 2026 UTC checks. The repository includes our [derived timing, brightness and image measurements](../checks/archives/README.md). The public archive responses and FITS cutouts can be requested with the [download script](../analysis/archives/fetch.py). The [replay instructions](../REPRODUCE.md#tess-cameras-and-historical-observations) explain the checksums and the limits of the offline tests.
 
+## Inputs for the follow-up analysis
+
+The [reproduction guide](../analysis/followup/README.md) explains which inputs can be read locally and which require archive access. The new tables and plots use the following sources.
+
+* [NASA TESS target pixels and instrument response models](target_products.csv) from MAST and the public TESS archive. [MIT two-minute target lists](https://tess.mit.edu/public/target_lists/target_lists.html) supplied the [nearby comparison sample](../checks/followup/local_products.csv). Each row records the target list and light-curve hashes.
+* [ZTF science images](https://irsa.ipac.caltech.edu/Missions/ztf.html) from Palomar Observatory via NASA/IPAC IRSA. The [image inventory](../checks/followup/stamp_manifest.csv) gives individual cutout URLs and hashes. The field illustration shows a 28 October 2020 ZTF r-band cutout with source positions propagated from ESA Gaia DR4. The FITS cutouts remain at the archive.
+* The [Pan-STARRS DR2 detection catalog](https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812394/PS1%2BDatabase%2Bobject%2Band%2Bdetection%2Btables) from the Pan-STARRS1 surveys via STScI and the [SkyMapper Southern Survey DR4](https://skymapper.anu.edu.au/data-release/dr4/) from the Australian National University. See [query URLs, times and hashes](../checks/followup/other_surveys.csv) and [Pan-STARRS flag definitions](https://outerspace.stsci.edu/spaces/PANSTARRS/pages/298812465/PS1%2BDetection%2BFlags).
+* [Coverage inventories](../checks/followup/coverage_sources.csv) from IRSA, NOIRLab and MAST, [Sector 110 product checks](../checks/followup/sector110_inventory.csv) and [catalog searches](../checks/followup/cone_queries.csv) of the NASA Exoplanet Archive and ExoFOP. These record what was checked at retrieval time. A non-match does not establish novelty.
+
 ## Acknowledgments
 
 This work uses TESS data from the Mikulski Archive for Space Telescopes at STScI. NASA’s Science Mission Directorate funds TESS. See [MAST mission acknowledgments](https://archive.stsci.edu/publishing/mission-acknowledgements).

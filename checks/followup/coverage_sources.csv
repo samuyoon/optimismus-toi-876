@@ -1,0 +1,4 @@
+name,url,sha256
+ztf.tbl,"https://irsa.ipac.caltech.edu/ibe/search/ztf/products/sci?POS=84.10967,-24.24487&ct=ipac_table",fcf3919253ee053a766f475de8249f0473d377a9446d2b1322b8138bc104b097
+noirlab.xml,"https://datalab.noirlab.edu/sia/calibrated_all?POS=84.10967,-24.24487&SIZE=0.003",025ff083c92c9df0164211b3af1cf7b13f02d9453382d303d7e734ed1629f0a8
+sectors.json,https://mast.stsci.edu/tesscut/api/v0.1/sector?ra=84.10967&dec=-24.24487,0d8a30d90558c26129931efe76171b313256a68ad82cd608de29ea59c3eb8f14

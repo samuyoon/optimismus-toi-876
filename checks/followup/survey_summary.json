@@ -1,0 +1,30 @@
+{
+  "tics": 779,
+  "product_count": 4314,
+  "inversions_matched": 346,
+  "positive_matched": 779,
+  "max_abs_score_delta": 0.0,
+  "max_abs_period_delta_days": 0.0,
+  "original_rerun": 779,
+  "periods_per_direction": 399745531,
+  "directions": {
+    "dips": {
+      "tied_peaks": 15,
+      "first_tie_difference": 11,
+      "endpoint_higher": 0,
+      "at_threshold": 363,
+      "initial": 80,
+      "both_checks": 36,
+      "overlap_toi_hosts": 32
+    },
+    "brightenings": {
+      "tied_peaks": 12,
+      "first_tie_difference": 11,
+      "endpoint_higher": 0,
+      "at_threshold": 382,
+      "initial": 27,
+      "both_checks": 4,
+      "overlap_toi_hosts": 2
+    }
+  }
+}
