@@ -6,6 +6,8 @@
 
 The public release excludes observer-contributed ExoFOP files, historical scans, spectra, contrast curves, submission drafts and raw non-TESS ground-based measurements. The ancillary scripts preserve analysis choices. Some depend on those omitted inputs, background simulations or full catalog snapshots. Obtain the original materials from the providers and check use, credit and collaboration terms before scientific use. Do not upload those materials in issues.
 
+The [threshold input manifest](threshold_inputs.csv) gives public URLs, local cache paths, file sizes and SHA-256 digests for the light curves, data validation products, comparison catalogs and Kepler pulse model. The [catalog audit](../analysis/threshold/catalog_check.py) uses the existing [134-file inventory](tce_files.csv). The [NASA Kepler source](https://github.com/nasa/kepler-pipeline/tree/f58b21df2c82969d8bd3e26a269bd7f5b9a770e1) credits the SETI Institute. Its pulse model is fetched from NASA under the original terms. The repository contains our Python reconstruction and derived tables. [Methods and limitations](../checks/threshold/README.md)
+
 ## Acknowledgments
 
 This work uses TESS data from the Mikulski Archive for Space Telescopes at STScI. NASA’s Science Mission Directorate funds TESS. See [MAST mission acknowledgments](https://archive.stsci.edu/publishing/mission-acknowledgements).

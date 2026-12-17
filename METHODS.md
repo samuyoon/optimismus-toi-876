@@ -10,6 +10,10 @@ For TIC 32497972 the discovery data were two-minute NASA SPOC light curves in se
 
 The search computed a weighted, box-shaped dimming score at 469,255 periods between 0.42 and 30 days. At each frequency, it tested five duration scales and multiple phases. The highest peak was at 2.14277338 days with a 1.38-hour grid width and a score of 7.446. This is a ranking statistic. Its null distribution differs from the single-test normal distribution. Many periods and phases are correlated. A more precise fit later refines the duration and period. [Period grid](analysis/seek.py) · [Folding routine](analysis/fold.cpp)
 
+### Finer period grid
+
+We divided each adjacent frequency interval into ten equal parts. This retained all 469,255 original frequencies and produced 4,692,541 trials. The same eight light curves gave a top score of 7.46658 at 2.14277159 days. Reversing the brightness changes gave a peak of 6.16741 at 1.07319931 days, compared with 5.77543 on the original grid. Every score at a retained frequency matched its original counterpart in both directions in this run. The additional trials reuse the measurements. This box score has no direct conversion to a TESS MES or to a p-value. The 1,024 scramble tests in section 7 used the original grid only. [Calculation](analysis/refine876.py) · [Peaks](checks/period_refinement.csv) · [Both score arrays](checks/grid_refined.npz)
+
 ## 2. Which observations were held back
 
 The [saved prediction](predictions/32497972.json) from eight sectors fixed the period at 2.14277436927 days, the midpoint at BTJD 2221.60431406, the duration at 1.70061 hours and the expected depth at 335.8 ppm. This file was written before inspecting Sector 110. It is a local record without an independent timestamp or public preregistration. Its SHA-256 is `0280011666a09e356e42fee86bba38e6fffcbfc674dd44669fa82d6de9e4fc92`.
@@ -17,6 +21,8 @@ The [saved prediction](predictions/32497972.json) from eight sectors fixed the p
 The planned MIT QLP product for Sector 110 was unavailable. The substitute was a 15 × 15 TESSCut full-frame image series at 200-second cadence, using a circular aperture of radius two pixels and a four- to seven-pixel sky annulus. The test used the saved times, duration and a trapezoid integrated over each exposure, with local linear baselines. No phase or duration was optimized in this sector.
 
 Nine usable windows gave **275 ± 136 ppm** at those times, with six showing positive depth in the final window set. Alternative radii from 1.2 to 2.7 pixels gave 240–331 ppm. Among 241 correlated phase offsets, four depths and five formal scores reached or exceeded the measured values. This is weak support. The primary extraction was changed from the plan, and the outcome is too noisy to serve as independent confirmation. Sector 109 already contributed to discovery. [Extractions](checks/extractions.csv) · [Phase controls](checks/holdout_controls.csv)
+
+We also tested the [nine forecast windows](checks/sector110_events.csv) by independently preserving or reversing each signed depth, keeping its inverse-variance weight fixed. The null assumes independent, symmetric signs conditional on the magnitudes and uncertainties. Of the 512 equally weighted sign combinations, 54 reached or exceeded the observed weighted depth, including the observed combination. The exact one-sided p-value under those assumptions is 54/512 = 0.10546875. The formal depth-to-error ratio of 2.02 and this test use different noise assumptions. The sign-flip analysis was retrospective. Correlated windows or asymmetric errors could affect the result. [Code](analysis/signflip876.py) · [All outcomes](checks/sector110_sign_flips.csv)
 
 For the final fit only, the full-frame timestamps were adjusted from the TESSCut reference direction to approximately the target barycentric time using Earth’s position and the target sky vector. This neglects the TESS–Earth displacement. Comparison in Sector 109 against SPOC target timing gave a subsecond discrepancy. The new Sector 110 depth of 268 ± 139 ppm uses that adjustment and the final quality cuts. It uses the same exposures as the 275 ppm test.
 
@@ -101,7 +107,11 @@ ASAS-SN Sky Patrol V3 returned 9,184 aperture measurements. After quality, preci
 
 ## 7. How likely is a false alarm?
 
-Two different questions must be separated.
+### How does the signal compare with the TESS threshold?
+
+The [threshold study](checks/threshold/README.md) combines four sectors of TESS residual statistics with four sectors of independently reconstructed wavelet statistics. At the fitted timing the median score was 6.97 over 64 gap fills. Selecting the largest value from 525 timing choices per fill raised that median to 7.17. The gap fills assess sensitivity to missing samples. They retain the measured dips, so they cannot estimate a false alarm rate. There is no measured survey-wide p-value or official 7.1 crossing for this signal in these results.
+
+### Search noise and astrophysical alternatives
 
 **Could a search produce an apparent signal?** For this star, the same grid was repeated after 512 independent sector-wise rolls and 512 within-sector permutations of 72-bin blocks, roughly 12 hours of data each. Data gaps can make the elapsed time in a block longer. The largest scores were 6.62 and 6.79. Inverting the star’s brightness changes gave 5.78. None of the 1,024 scrambles reached 7.45. The search found this star first. These tests use changed temporal correlations and have insufficient tail resolution for a survey-wide probability. [Trials](checks/nulls.csv)
 

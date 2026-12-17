@@ -39,6 +39,7 @@ def main():
         require(digest(data) == row["sha256_at_retrieval"], f"Sector {sector}")
     print("Eight embedded SPOC FITS and the Sector 110 cutout match the source hashes.", flush=True)
     subprocess.run([sys.executable, str(root / "review/verify_tess.py")], check=True)
+    subprocess.run([sys.executable, str(root / "analysis/threshold/verify.py")], check=True)
 
 
 if __name__ == "__main__":

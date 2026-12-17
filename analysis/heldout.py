@@ -6,7 +6,8 @@ def preparedata(tid,sectors,col):
         g=othermask(t,tid)
         d[sec]=(t[g],y[g],np.nanmedian(np.diff(t)))
     return d
-def measure(d,p,tc,dur,diagnose=False):
+def measure_events(d,p,tc,dur):
+    """Return the individual events used in the original fixed-timing test."""
     ev=[]
     for s,(t,y,dt) in d.items():
         cycles=np.rint((t-tc)/p).astype(int)
@@ -35,7 +36,10 @@ def measure(d,p,tc,dur,diagnose=False):
             base=shape@a
             var=sd**2*(1/w+base@np.linalg.inv(a[sel].T@a[sel])@base/w**2)
             ev.append([s,n,C,dep,np.sqrt(var),dep/np.sqrt(var)])
-    v=np.array(ev)
+    return np.array(ev).reshape(-1,6)
+
+def measure(d,p,tc,dur,diagnose=False):
+    v=measure_events(d,p,tc,dur)
     if not len(v):return np.nan,np.nan,np.nan,0
     err=v[:,4]
     if diagnose:

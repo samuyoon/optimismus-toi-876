@@ -4,7 +4,7 @@ Use a fresh clone for each experiment. Run commands from its root. Some analysis
 
 ## 1. Verify the snapshot
 
-Run `python3 verify.py` with Python 3.10 or newer. No downloads or extra packages are needed. It checks the snapshot, compares the original eight light curves embedded in the worksheet and the Sector 110 cutout with the recorded hashes, then runs `python3 review/verify_tess.py`. The latter checks the selected windows and bins using the supplied uncertainties. See [review notes](review/README.md).
+Run `python3 verify.py` with Python 3.10 or newer. No downloads or extra packages are needed. It checks the snapshot, compares the original eight light curves embedded in the worksheet and the Sector 110 cutout with the recorded hashes, then runs `python3 review/verify_tess.py`. The latter checks the selected windows and bins using the supplied uncertainties. The offline verifier also checks the 512 sign flips, 82 usable transit centers, all 33,600 local timing trials and the comparison summaries. See [review notes](review/README.md).
 
 For an independent search, use the [original product URLs](review/tess_sources.csv) and your own photometry pipeline. For the original approach, continue below. The NPZ extracts contain selected columns from the downloaded FITS files. In a disposable clone with the environment below, moving the data directory aside and running `python analysis/survey_replay.py --tic 32497972 --inputs-only --fetch` regenerates those extracts and checks the download hashes.
 
@@ -41,6 +41,10 @@ python analysis/survey_replay.py --tic 32497972 --invert
 ```
 
 The expected top period is 2.1427733826 days with score 7.44625. The inverted curve peaks at about 3.595703 days and 5.77543. Different compilers and math libraries may change rounding and the rank of nearly tied solutions. Preserve `predictions/32497972.json` as the original forecast.
+
+To regenerate the finer grid using the same compiled library and original observations, run `python analysis/refine876.py`. The two workers evaluate both flux directions. The [peak table](checks/period_refinement.csv) and `checks/grid_refined.npz` store the results. The latter holds the subdivision count and two float32 score arrays, `observed` and `inverted`. Every tenth entry corresponds to the original frequency array in `checks/grid_observed.npz`. The intermediate frequencies are linearly spaced within each original interval. For a quick comparison of the stored arrays without compiling the library, run `python analysis/check_refinement.py`.
+
+To regenerate the nine Sector 110 measurements and all 512 sign assignments, run `python analysis/signflip876.py`. This uses the original forecast and TESSCut extraction before the final timing adjustment. Expect 54 outcomes at least as deep as the observed average. The [threshold study instructions](checks/threshold/README.md#reproduce-the-threshold-study) cover the additional public inputs, 64 gap fills, control stars and catalog audit.
 
 To repeat the time-consuming null tests in a working copy, move `checks/nulls.csv` aside first. The driver resumes by trial ID. It searches both reference curves and all 1,024 transformed series with `python analysis/controls.py 1024 4`, using four workers. The stored durations are machine dependent. The two kinds of trials alternate by ID, with seeds 2026121600 + ID.
 

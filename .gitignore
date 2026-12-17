@@ -8,3 +8,5 @@ prf/
 follow/
 spec/
 *.zip
+
+/.threshold-inputs/
