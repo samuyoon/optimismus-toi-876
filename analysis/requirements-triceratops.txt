@@ -1,0 +1,8 @@
+numpy==1.26.4
+pandas==2.3.3
+scipy==1.13.1
+astropy==7.2.4
+triceratops==1.1.0
+pytransit==2.2.0
+arviz==0.22.0
+setuptools==80.10.2

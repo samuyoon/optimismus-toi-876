@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite the exact commit used and acknowledge the original data providers."
+title: "Liang: A 2.143-day dimming signal at TOI-876"
+authors:
+  - family-names: Yoon
+    given-names: Samuel
+repository-code: "https://github.com/samuyoon/liang-toi-876"
+license: MIT
+type: software

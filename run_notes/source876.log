@@ -1,0 +1,26 @@
+sectors [(5, 16743), (6, 14209), (32, 15338), (33, 17458), (98, 21840), (107, 13907), (108, 12103), (109, 10010)]
+new 78 motion True empirical True peak [ 0.38 -1.72] [388.72  47.23   8.23   1.44] on target [386.92  47.36   8.17   1.48] near [(24, 6.34), (37, 2.15), (38, -2.65), (17, -2.32)]
+new 78 motion True empirical False peak [ 0.45 -1.62] [384.2   46.86   8.2    1.43] on target [382.69  46.99   8.14   1.47] near [(24, 6.33), (37, 2.15), (38, -2.65), (17, -2.32)]
+5 11 [220.98 131.48   1.68]
+6 9 [236.78 133.67   1.77]
+32 10 [505.72 135.67   3.73]
+33 10 [599.22 126.41   4.74]
+98 13 [270.52 114.57   2.36]
+107 10 [260.27 129.92   2.  ]
+108 7 [613.26 151.37   4.05]
+109 8 [519.01 166.66   3.11]
+new 78 motion False empirical True peak [ 2.69 -2.11] [417.48  58.89   7.09   0.96] on target [409.02  59.18   6.91   0.95] near [(24, 5.55), (37, 2.03), (38, -2.46), (17, -2.25)]
+new 78 motion False empirical False peak [ 2.76 -2.08] [410.33  58.17   7.05   0.98] on target [401.51  58.39   6.88   0.97] near [(24, 5.54), (37, 2.03), (38, -2.46), (17, -2.25)]
+old 5 motion True empirical True peak [ 1.91 -0.79] [1913.39  166.39   11.5     4.61] on target [1907.5   167.27   11.4     4.94] near [(24, 8.81), (37, 3.62), (38, -1.28), (17, 0.07)]
+old 5 motion True empirical False peak [ 1.93 -0.64] [1903.54  165.47   11.5     4.57] on target [1897.94  166.35   11.41    4.85] near [(24, 8.8), (37, 3.62), (38, -1.28), (17, 0.07)]
+source876.py:101: RuntimeWarning: invalid value encountered in scalar divide
+  return np.array([n.sum()/d.sum(),d.sum()**-.5,n.sum()/np.sqrt(d.sum()),np.sum((n-n.sum()/d.sum()*d)**2/d)/(len(n)-1)])
+5 1 [1719.59  375.06    4.58]
+source876.py:101: RuntimeWarning: divide by zero encountered in scalar divide
+  return np.array([n.sum()/d.sum(),d.sum()**-.5,n.sum()/np.sqrt(d.sum()),np.sum((n-n.sum()/d.sum()*d)**2/d)/(len(n)-1)])
+6 1 [2317.51  387.43    5.98]
+32 1 [2945.99  352.91    8.35]
+33 1 [1622.64  360.76    4.5 ]
+107 1 [702.02 399.71   1.76]
+old 5 motion False empirical True peak [ 0.21 -0.61] [2014.1   205.53    9.8     2.64] on target [2008.9   205.21    9.79    2.73] near [(24, 6.86), (37, 2.57), (38, -1.01), (17, 0.38)]
+old 5 motion False empirical False peak [ 0.29 -0.52] [1995.9   203.37    9.81    2.7 ] on target [1991.19  203.06    9.81    2.77] near [(24, 6.86), (37, 2.57), (38, -1.01), (17, 0.38)]

@@ -1,0 +1,10 @@
+.DS_Store
+*.so
+__pycache__/
+.venv/
+*.pyc
+pixel/
+prf/
+follow/
+spec/
+*.zip

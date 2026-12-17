@@ -1,0 +1,47 @@
+{
+  "tic": 32497972,
+  "training_sectors": [
+    5,
+    6,
+    32,
+    33,
+    98,
+    107,
+    108,
+    109
+  ],
+  "period": 2.1427743692701045,
+  "center": 2221.6043140635284,
+  "duration_h": 1.7006106554954539,
+  "depth": 335.7816798626884,
+  "nominal_cov": [
+    [
+      1.4845429990218697e-11,
+      -5.064682758800585e-09,
+      -7.393539581307964e-11,
+      3.014593132576942e-08
+    ],
+    [
+      -5.064682758800584e-09,
+      6.332902721848605e-06,
+      -8.609119721043074e-08,
+      0.0004932686559132954
+    ],
+    [
+      -7.393539581307964e-11,
+      -8.609119721043072e-08,
+      2.4128889017692274e-05,
+      -0.05682690113451027
+    ],
+    [
+      3.01459313257695e-08,
+      0.0004932686559132954,
+      -0.05682690113451027,
+      2402.0734288275576
+    ]
+  ],
+  "held_out": [
+    110
+  ],
+  "test": "QLP SAP flux. Mask companion predictions, quality = 0, linear local baselines outside 0.75 transit widths. Fixed time and period. Integrate trapezoid over exposures. Confirm sign and stacked depth with out-of-transit time shifts. Check QLP detrended flux independently as robustness check."
+}

@@ -1,0 +1,6 @@
+*.csv -text
+*.fits binary
+*.npz binary
+*.pdf binary
+*.html -text
+review/* -text

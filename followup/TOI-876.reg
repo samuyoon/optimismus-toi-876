@@ -1,0 +1,11 @@
+# Region file format: DS9 version 4.1
+# TOI-876 at epoch J2027.02. Marks identify sources only. Choose apertures from the actual data.
+icrs
+circle(84.10969512,-24.24488121,4") # color=cyan text={TIC 32497972}
+circle(84.11368181,-24.24604224,4") # color=yellow text={TIC 32497970}
+circle(84.11215983,-24.23805991,4") # color=yellow text={TIC 708386557}
+circle(84.11014834,-24.25961593,4") # color=yellow text={TIC 708386547}
+circle(84.16159540,-24.28161997,7") # color=green text={Guide A}
+circle(84.06064035,-24.30015991,7") # color=green text={Guide B}
+circle(84.08407210,-24.27921501,7") # color=green text={Guide C}
+circle(84.07410830,-24.22539559,7") # color=green text={Guide D}
