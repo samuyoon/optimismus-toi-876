@@ -13,26 +13,35 @@ iers.conf.auto_max_age=None
 star=SkyCoord(84.10967,-24.24487,unit='deg')
 url='https://archive-api.lco.global/frames/'
 params={'covers':'POINT(84.10967 -24.24487)','reduction_level':91,'limit':100}
-def get():
- out=[];seen=set()
- while True:
-    r=requests.get(url,params=params,timeout=(14,100))
-    if not r.ok:
-        print(r.status_code,r.text[:250])
+def frame_index(first_url):
+    """Return public frame metadata only. The archive's total count can be an estimate."""
+    fields = ("id", "filename", "observation_date", "exposure_time", "site_id",
+              "primary_optical_element", "configuration_type", "reduction_level", "instrument_id")
+    results = {}
+    query = {}
+    while True:
+        response = requests.get(first_url, params=query, timeout=(14, 100))
+        response.raise_for_status()
+        page = response.json()["results"]
+        before = len(results)
+        for frame in page:
+            results[frame["id"]] = {key: frame[key] for key in fields}
+        if len(page) < params["limit"]:
+            break
+        if len(results) == before:
+            raise ValueError("LCO pagination stopped advancing")
+        # The last frame can appear again at the end of the next time interval.
+        query["end"] = min(frame["observation_date"] for frame in page)
+        time.sleep(0.25)
+    return pd.DataFrame(results.values(), columns=fields).to_csv(index=False).encode()
 
-    r.raise_for_status();a=r.json()
-    if len(out)==0:print('archive',a.get('count'),list(a['results'][0]) if a.get('results') else [])
-    prior=len(seen)
-    for b in a.get('results',[]):
-        if b['id'] in seen:continue
-        seen.add(b['id'])
-        out.append({k:b[k] for k in ('id','filename','observation_date','exposure_time','site_id','primary_optical_element','configuration_type','reduction_level','instrument_id','target_name') if k in b})
-    print(len(out))
-    if len(a.get('results',[]))<params['limit'] or len(seen)==prior or len(out)>=45000:break
-    # Limit each public query to the previous time segment. Some responses estimate a total of one.
-    params['end']=min(b['observation_date'] for b in a['results'])
-    time.sleep(.25)
- if out:pd.DataFrame(out).to_csv('follow/catalogs/lco_frame_index.csv',index=False)
+
+def get():
+    destination = Path("follow/catalogs/lco_frame_index.csv")
+    destination.parent.mkdir(exist_ok=True, parents=True)
+    destination.write_bytes(frame_index(requests.Request("GET", url, params=params).prepare().url))
+
+
 def timing():
  d=pd.read_csv('follow/catalogs/lco_frame_index.csv')
  print(d.iloc[:1].to_string(index=False))

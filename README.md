@@ -6,7 +6,7 @@ Every 2.143 Earth days, the light measured by NASA’s TESS satellite around **T
 
 ![TESS brightness measurements folded at the proposed period](Optimismus-TESS.png)
 
-[Statistical checks](checks/threshold/README.md) · [One-page observing note](review/TOI-876-observation-note.pdf) · [Methods and limitations](METHODS.md) · [Reproduction guide](REPRODUCE.md) · [Data sources](sources/README.md)
+[Statistical checks](checks/threshold/README.md) · [Cameras and other telescopes](checks/archives/README.md) · [One-page observing note](review/TOI-876-observation-note.pdf) · [Methods and limitations](METHODS.md) · [Reproduction guide](REPRODUCE.md) · [Data sources](sources/README.md)
 
 ## What the data show
 
@@ -23,6 +23,32 @@ Every 2.143 Earth days, the light measured by NASA’s TESS satellite around **T
 Of the 90 windows, 73 were dimmer than their local baseline. The quoted uncertainty on the combined depth accounts for scatter between windows. It does not account for searching many stars and periods. Sector 110 was a weak check. The planned data product was unavailable, so the analysis used a different extraction. That sector has already been examined.
 
 If a planet crosses the primary star, the fitted radius would be about 1.22 Earth radii. The measurements do not establish its mass, composition or surface conditions.
+
+## Did more than one camera see the dip?
+
+The average depth is positive in all three TESS cameras that observed this star. They share one spacecraft. Camera 2 contributed most of the statistical weight, and cameras 3 and 4 each observed just one sector.
+
+| TESS camera | Sectors | Windows with a positive depth | Mean depth ± uncertainty (ppm) | Weight |
+|---|---|---:|---:|---:|
+| 2 | 5, 6, 32, 33, 98, 109, 110 | 58 of 72 | 370 ± 51 | 79.3% |
+| 3 | 108 | 7 of 8 | 807 ± 183 | 8.2% |
+| 4 | 107 | 8 of 10 | 288 ± 167 | 12.5% |
+
+[Camera calculations](checks/archives/tess_cameras.csv) · [Sector and detector breakdown](checks/archives/tess_sectors.csv)
+
+## Did another telescope see it?
+
+**We found observations at the predicted times, but no independent detection of the 0.04% dip.** In three additional archives, 31 exposures passed our timing and quality checks across 19 predicted events.
+
+| Archive | Exposures | Predicted events | What limits the test |
+|---|---:|---:|---|
+| SPHEREx | 14 | 4 | Even with a known baseline, we estimate about 0.087% combined noise across the infrared images. |
+| NEOWISE | 5 | 4 | Typical reported errors per measurement were 1.4–1.6%. |
+| ASAS-3 | 12 | 11 | Nearby measurements in the same field showed about 9% scatter. |
+
+These data are too noisy to confirm or rule out the proposed signal. The cameras and other archives do not add to the TESS detection score.
+
+[Archive analysis and limitations](checks/archives/README.md) · [Observation times and selection](checks/archives/observations.csv) · [19 predicted events](checks/archives/event_times.csv) · [Other catalog searches](checks/archives/catalog_searches.csv)
 
 ## Does Optimismus clear the 7.1σ threshold?
 
@@ -54,7 +80,7 @@ cd optimismus-toi-876
 python3 verify.py
 ```
 
-This offline check verifies file hashes, recomputes the depth from 22,754 selected measurements and checks the event scores, timing trials and Sector 110 sign flips. For a hands-on comparison, open [the worksheet](worksheet/TOI-876-worksheet.html) locally after cloning. It contains eight original TESS light curves and runs in your browser. The [full calculation](REPRODUCE.md) also replays the period search, checks an inverted light curve and reconstructs the windows.
+This offline check verifies file hashes, recomputes the depth from 22,754 selected measurements and checks the event scores, timing trials and Sector 110 sign flips. It also recomputes the camera averages, archive coverage, brightness comparisons and SPHEREx noise estimates from the published tables. For a hands-on comparison, open [the worksheet](worksheet/TOI-876-worksheet.html) locally after cloning. It contains eight original TESS light curves and runs in your browser. The [full calculation](REPRODUCE.md) also replays the period search, checks an inverted light curve and reconstructs the windows.
 
 ## What would change the interpretation?
 

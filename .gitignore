@@ -10,3 +10,4 @@ spec/
 *.zip
 
 /.threshold-inputs/
+/.archive-inputs/

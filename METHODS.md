@@ -34,6 +34,8 @@ Each window spans up to 2.7 durations on either side. A local line was fitted ou
 
 The [90 windows](checks/windows.csv) contain [22,754 measurements](checks/photometry.csv). A positive estimate in 73 windows is a sign count, not 73 individually detected transits. Inverse-variance weighting gives 395.64 ± 41.90 ppm. The root reduced chi-square is 1.174, raising the error to 49.19 ppm. Every sector has positive mean depth. The [alternative subsets](checks/subsets.csv) show the influence of each sector, detrending choice and known-event mask.
 
+**TESS cameras.** We read SECTOR, CAMERA and CCD from the primary FITS headers of the nine [source files](review/tess_sources.csv) after verifying their hashes. Each window contributes once. Within each group we use inverse-variance weights and multiply the formal error by the larger of one and the square root of the reduced chi-square. Weights in the [camera table](checks/archives/tess_cameras.csv) are shares of the total inverse variance before that adjustment. The [sector table](checks/archives/tess_sectors.csv) uses the final 90 windows, including the final Sector 110 reduction. Camera 3 corresponds to Sector 108 and camera 4 to Sector 107. These observations cannot separate a camera effect from a sector effect.
+
 | Check | Depth in ppm | Uncertainty convention |
 |---|---:|---|
 | All windows | 396 ± 49 | Scatter scaled |
@@ -104,6 +106,10 @@ Gaia epoch times were converted from TCB to TDB. Of 117 G-band visits, four fall
 ZTF catalog detections in a 72″ cone were associated within 2″ of the four Gaia sources and restricted to unflagged measurements. Three distinct cycles had target detections with a greater than 90% probability of being in transit under a linear extrapolation. No available neighbor measurement shows the depth required in TESS. Catalog detections near a magnitude limit are selection-biased and no missing detection was treated as evidence. [ZTF table](checks/ztf_summary.csv)
 
 ASAS-SN Sky Patrol V3 returned 9,184 aperture measurements. After quality, precision, camera- and season-based selection and masking the known candidate, 5,043 remained. Of those, 171 from 64 nights sampled the predicted dip. A fixed trapezoid with separate camera, field and season levels gave 626 ± 2,467 ppm with errors clustered by integer BJD. This was far too noisy to test the candidate. [ASAS-SN fits](checks/asassn.csv)
+
+**Further archival coverage.** We tested the previously fitted period, epoch and duration against historical measurements without tuning the timing to those data. We used all 49,248 joint samples of the primary circular fit to check timing uncertainty. Of the new searches, SPHEREx, NEOWISE and ASAS-3 provided 31 qualifying exposures across 19 predicted events. The SPHEREx calculation estimates precision from image variances. The NEOWISE and ASAS-3 comparisons use relative photometry and local baselines. None provides a reliable independent depth at the TESS amplitude. We kept the original TESS fit and threshold analysis unchanged.
+
+[Selection, timing conventions and sensitivity checks](checks/archives/README.md) · [Individual records](checks/archives/observations.csv) · [Brightness comparisons](checks/archives/brightness_comparisons.csv) · [Catalog queries and data products](sources/archive_inputs.csv)
 
 ## 7. How likely is a false alarm?
 

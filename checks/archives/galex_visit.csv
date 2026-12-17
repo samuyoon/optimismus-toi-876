@@ -1,0 +1,2 @@
+obs_id,products,utc_start,utc_end,btjd_start,btjd_end,previous_cycle,next_cycle,min_hours_after_previous,min_hours_before_next
+6381435963272331264,2,2006-01-26T17:47:18.000,2006-01-27T10:15:14.000,-3237.75531493,-3237.069282859,-2548,-2547,8.214524309613,22.26581611882

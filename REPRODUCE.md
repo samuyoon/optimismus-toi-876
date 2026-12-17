@@ -90,6 +90,22 @@ In each NPZ, `samples` columns are period offset in microdays relative to the sa
 
 The [source inventory](sources/README.md) describes omitted inputs. Scripts for other archives are included as method records. Spectroscopy, image registration and TRICERATOPS require external files and cannot run from this checkout alone. Use a separate environment for the pinned TRICERATOPS packages. Do not infer a confirmation probability from the model.
 
+### TESS cameras and historical observations
+
+The [archive study](checks/archives/README.md) gives the selection rules and caveats. To check just this part offline, run `python3 -m analysis.archives.verify` from the repository root. It reads the nine original TESS headers, rebuilds the [camera and sector tables](checks/archives/tess_cameras.csv) in memory and checks the median-fit timing, event counts, local brightness comparisons and image-noise combinations. It uses the saved barycentric times, timing fractions, quality decisions, relative measurements and aperture sums. The full archive replay below recalculates these inputs.
+
+To regenerate only the two camera tables with the standard library, run `python3 -m analysis.archives.cameras`. For the full replay use a fresh checkout at the published commit with the Python 3.12 environment from section 2. Both generation commands overwrite the derived CSV files.
+
+```sh
+python -m analysis.archives.fetch
+python -m analysis.archives.rebuild
+python verify.py
+```
+
+The fetch requests approximately 107 MiB in 49 public inputs and saves them in the ignored `.archive-inputs/` directory. The [manifest](sources/archive_inputs.csv) lists the exact requests, sizes and SHA-256 values. The MAST request is a form POST. The Las Cumbres entry points to the first page, and [the pagination code](analysis/lcofield.py) produces a metadata index. CSV responses may differ only in row order or serialization. The second hash uses the original header followed by lexicographically sorted CSV rows with duplicates preserved. The fetch stops on a changed payload. If an archive has changed, the published tables remain available for the offline check.
+
+The rebuild reads the saved posterior samples, converts the archive times, checks target and quality criteria, processes the 28 SPHEREx cutouts at three radii and regenerates the tables. Expect 3,212 time records, 80 nominal matches, 31 qualifying exposures in 19 events and a pooled 2.5-pixel noise estimate of 867.70 ppm. Small changes in libraries can change the last digits and therefore the file hashes. Compare any differences with the original checkout. The separate time-only summary of observer-contributed ExoFOP material is outside this public replay.
+
 ## 6. Optional survey-scale reconstruction
 
 Reactivate the main fit environment. The package omits the original multi-gigabyte light curves of the other stars. These commands request missing data from the public MAST mirror and check FITS identities and source SHA-256 values. A full survey replay requires substantial bandwidth, storage and CPU time. The target-only checks do not require it.
